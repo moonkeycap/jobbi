@@ -1,0 +1,62 @@
+# Rust / Anchor
+target/
+**/*.rs.bk
+Cargo.lock
+
+# Solana / Anchor specific
+.anchor/
+test-ledger/
+.test-ledger/
+solana-ledger/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+build/
+dist/
+
+# Environment
+.env
+.env*.local
+.env.development.local
+.env.production.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Wallet keypairs - NUNCA subir a git
+*-keypair.json
+*.keypair.json
+wallet.json
+id.json
+
+# Pero permitir el keypair publico del programa (su dir contiene "deploy")
+!target/deploy/*-keypair.json
+target/deploy/*
+
+# Coverage
+coverage/
+.nyc_output
+
+# Misc
+*.tgz
+.npm
+.eslintcache
+.cache/

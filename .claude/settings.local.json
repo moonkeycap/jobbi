@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(try { $v = & node --version 2>$null; \"Node: $v\" } catch { \"Node: NOT FOUND\" }; try { $v = & rustc --version 2>$null; \"Rust: $v\" } catch { \"Rust: NOT FOUND\" }; try { $v = & solana --version 2>$null; \"Solana: $v\" } catch { \"Solana: NOT FOUND\" }; try { $v = & anchor --version 2>$null; \"Anchor: $v\" } catch { \"Anchor: NOT FOUND\" }; try { $v = & winget --version 2>$null; \"Winget: $v\" } catch { \"Winget: NOT FOUND\" }; try { $v = & cargo --version 2>$null; \"Cargo: $v\" } catch { \"Cargo: NOT FOUND\" })",
+      "PowerShell(winget install Rustlang.Rustup --accept-source-agreements --accept-package-agreements)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); & anchor --version 2>&1)",
+      "PowerShell(try { New-ItemProperty -Path \"HKLM:\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\AppModelUnlock\" -Name AllowDevelopmentWithoutDevLicense -Value 1 -PropertyType DWORD -Force -ErrorAction Stop; \"Developer Mode enabled\" } catch { \"Failed: $\\($_.Exception.Message\\)\" })",
+      "Bash(until grep *)",
+      "mcp__Claude_in_Chrome__list_connected_browsers",
+      "PowerShell(\"Antivirus products:\"; Get-CimInstance -Namespace \"root\\\\SecurityCenter2\" -ClassName AntivirusProduct -ErrorAction SilentlyContinue | Select-Object displayName, productState; \"---\"; \"OneDrive process:\"; Get-Process -Name \"OneDrive\" -ErrorAction SilentlyContinue | Select-Object Name, Id; \"---\"; \"Other security processes:\"; Get-Process | Where-Object { $_.ProcessName -match \"norton|mcafee|avast|avg|kaspersky|bitdefender|trend|eset|webroot|malware|sophos\" } | Select-Object ProcessName, Id)"
+    ]
+  }
+}
